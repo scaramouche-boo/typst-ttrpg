@@ -81,6 +81,9 @@
   // Heritage (pp. 32-42): "at character creation" slots are permanent.
   "giant/Endurance": (modifiers: (hp: 1)),          // "Gain an additional Hit Point slot at character creation." p. 36
   "human/High Stamina": (modifiers: (stress: 1)),   // "Gain an additional Stress slot at character creation." p. 36
+  // "choose one of your Experiences that best aligns with this purpose and
+  // gain a permanent +1 bonus to it" p. 32; the character names it (`purpose:`).
+  "clank/Purposeful Design": (grants: (purpose: 1)),
   "simiah/Nimble": (modifiers: (evasion: 1)),       // "Gain a permanent +1 bonus to your Evasion at character creation." p. 38
   "earthkin/Stoneskin": (modifiers: (armor-score: 1, thresholds: 1)), // "permanent +1 bonus to your Armor Score and damage thresholds" p. 33
   "galapa/Shell": (modifiers: (thresholds: c => c.proficiency)),       // "bonus to your damage thresholds equal to your Proficiency" p. 35

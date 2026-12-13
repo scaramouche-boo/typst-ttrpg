@@ -1,4 +1,4 @@
-// The owner's five level 1 characters, written with the generated SRD
+// The owner's six level 1 characters, written with the generated SRD
 // data: every derived number matches the SRD rules (class Evasion/HP plus
 // permanent modifiers, thresholds = armor base + level, Proficiency 1,
 // attack = trait + bonuses, damage = Proficiency x weapon dice).
@@ -8,6 +8,7 @@
 #import "../examples/characters/hydenok/hydenok.typ": hydenok
 #import "../examples/characters/dor/dor.typ": dor
 #import "../examples/characters/daryl/daryl.typ": daryl
+#import "../examples/characters/clank/clank.typ": clank
 
 #let summary(c) = {
   let d = hw.derive(c)
@@ -57,8 +58,18 @@
   attacks: (("Hand Runes", 2, "1d10 mag"), ("Grappler", 1, "1d6 phy")), cards: 2,
 ))
 
+// Guardian 9/7 (p. 16); Chainmail 7/15, "Heavy: −1 to Evasion" (p. 72),
+// stacking with the Warhammer's (p. 56); Vengeance "At Ease" Stress slot.
+#assert.eq(summary(clank), (
+  evasion: 7, hp: 7, stress: 7, thresholds: (8, 16), armor: 4, proficiency: 1,
+  attacks: (("Warhammer", 2, "1d12+3 phy"),), cards: 2,
+))
+
+// Clank "Purposeful Design": +1 to the chosen Experience only (p. 32).
+#assert.eq(hw.derive(clank).experiences.map(e => (e.name, e.bonus.value)), (("Fallen Mage", 2), ("Unbreakable", 3)))
+
 // Provenance: Dor's Evasion names every source.
 #assert.eq(hw.derive(dor).evasion.parts.map(((l, v)) => v), (12, 1, 1))
 
-// All five sheets render.
-#for c in (paneolus, inskel, hydenok, dor, daryl) { hw.sheet(c) }
+// All six sheets render.
+#for c in (paneolus, inskel, hydenok, dor, daryl, clank) { hw.sheet(c) }

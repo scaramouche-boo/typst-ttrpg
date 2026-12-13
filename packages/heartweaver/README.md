@@ -30,6 +30,7 @@ you write (homebrew) or load from a data package.
   Armor Score, Proficiency, attacks, each with its sources) and
   `hw.sheet(c)`. Every level-up rule is checked, multiclassing
   included (`hw.multiclass`); companions (`hw.companion`, `hw.train`) too.
+  A clank names the Experience its "Purposeful Design" raises with `purpose:`.
 - **Transformations** (`hw.transformation`, with tick-box `tracks` and
   `write-ins`), **Beastforms** (`hw.beastform`; a Druid's sheet lists its
   forms with Evasion, attack and damage worked out) and **martial stances**
