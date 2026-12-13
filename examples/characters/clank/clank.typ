@@ -12,7 +12,7 @@
   community: communities.ridgeborne,
   traits: (agility: 1, strength: 2, finesse: -1, instinct: 1, presence: 0, knowledge: 0),
   experiences: ("Fallen Mage", "Unbreakable"),
-  purpose: "Unbreakable",
+  purpose: 1,
   weapons: (weapons.warhammer,),
   armor: armors.chainmail-armor,
   cards: (cards.i-am-your-shield, cards.not-good-enough),

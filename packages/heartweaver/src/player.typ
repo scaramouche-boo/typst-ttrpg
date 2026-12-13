@@ -67,7 +67,7 @@
   // training marks ("Expert Training", "Advanced Training").
   companion: field(int),
   companion-training: field(int),
-  // +1 to the Experience the character names as `purpose` (Clank
+  // +1 to the Experience the character picks with `purpose` (Clank
   // "Purposeful Design", p. 32).
   purpose: field(int),
   // Beastforms (Druid "Beastform", p. 14): the forms the feature lets the

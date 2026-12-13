@@ -89,9 +89,9 @@
   community: field(dictionary, required: true),
   traits: field(dictionary, required: true, keys: trait-keys.map(k => (k, field(int, required: true))).to-dict()),
   experiences: field(array, required: true, items: str),
-  // The creation Experience that gets +1 from a feature granting `purpose`
-  // (Clank "Purposeful Design", p. 32).
-  purpose: field(str),
+  // Which creation Experience (0 or 1, its position in `experiences`) gets
+  // +1 from a feature granting `purpose` (Clank "Purposeful Design", p. 32).
+  purpose: field(int),
   weapons: field(array, default: (), items: dictionary),
   armor: field(dictionary),
   cards: field(array, required: true, items: dictionary),
@@ -265,12 +265,12 @@
   armor-score = apply(armor-score, "armor-score")
   armor-score = (value: calc.min(armor-score.value, 12), parts: armor-score.parts)
 
-  // Experiences: +2 each; +1 for the one named as `purpose`; +1 per
+  // Experiences: +2 each; +1 for the one at index `purpose`; +1 per
   // "increase experiences" naming them.
   let names = c.experiences + c.levels.map(l => l.experience).filter(x => x != none)
-  let experiences = names.map(n => {
+  let experiences = names.enumerate().map(((i, n)) => {
     let s = stat("start", 2)
-    if n == c.at("purpose", default: none) {
+    if i == c.at("purpose", default: none) {
       for (src, f) in features.filter(((_, f)) => "purpose" in f.at("grants", default: (:))) { s = bump(s, src + ": " + f.name, f.grants.purpose) }
     }
     for (i, l) in c.levels.enumerate() {
@@ -561,9 +561,9 @@
   let purpose-features = d.features.filter(((_, f)) => "purpose" in f.at("grants", default: (:)))
   if purpose-features.len() == 0 {
     if purpose != none { errors.push("`purpose`: only a character with a feature like Clank \"Purposeful Design\" (p. 32) takes one") }
-  } else if purpose not in c.experiences {
+  } else if purpose not in (0, 1) {
     let names = purpose-features.map(((src, f)) => src + ": " + f.name).join(", ")
-    errors.push("`purpose`: " + names + " gives +1 to one starting Experience; name it, one of " + c.experiences.map(repr).join(", ") + if purpose != none { ", got " + repr(purpose) })
+    errors.push("`purpose`: " + names + " gives +1 to one starting Experience; give its index, " + c.experiences.enumerate().map(((i, n)) => "`purpose: " + str(i) + "` (" + repr(n) + ")").join(" or ") + if purpose != none { ", got " + repr(purpose) })
   }
   // Beastforms (p. 14): a feature that grants them needs the list of forms.
   let beast-features = d.features.filter(((_, f)) => "beastforms" in f.at("grants", default: (:)))
