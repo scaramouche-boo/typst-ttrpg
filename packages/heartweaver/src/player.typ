@@ -67,9 +67,9 @@
   // training marks ("Expert Training", "Advanced Training").
   companion: field(int),
   companion-training: field(int),
-  // +1 to the Experience the character picks with `purpose` (Clank
+  // +1 to the Experience the character picks with `clank-experience` (Clank
   // "Purposeful Design", p. 32).
-  purpose: field(int),
+  clank-experience: field(int),
   // Beastforms (Druid "Beastform", p. 14): the forms the feature lets the
   // character take; the sheet lists those of its tier or lower.
   // daggerheart-srd binds the SRD's forms to the Druid's feature.

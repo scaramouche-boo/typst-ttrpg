@@ -31,7 +31,7 @@ you write (homebrew) or load from a data package.
   `hw.sheet(c)`. Every level-up rule is checked, multiclassing
   included (`hw.multiclass`); companions (`hw.companion`, `hw.train`) too.
   A clank picks the Experience its "Purposeful Design" raises by index:
-  `purpose: 0` or `purpose: 1`.
+  `clank-experience: 0` or `clank-experience: 1`.
 - **Transformations** (`hw.transformation`, with tick-box `tracks` and
   `write-ins`), **Beastforms** (`hw.beastform`; a Druid's sheet lists its
   forms with Evasion, attack and damage worked out) and **martial stances**
