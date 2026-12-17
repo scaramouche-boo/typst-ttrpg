@@ -22,7 +22,7 @@ below). Personal, non-commercial project for now.
    - SRD content transcribed by us; separate so users can swap it or merge
      homebrew on top. Records the SRD version it was transcribed from.
 4. `ttrpg-script` (depends on core) – screenplay-format campaign notes:
-   `scene` (time optional; avoid CONTINUOUS, scenes are non-linear),
+   `scene` (numbered automatically in the left margin; time optional; avoid CONTINUOUS, scenes are non-linear),
    `intro` (characters), `mention` (any other entity), `say`, `stats`,
    `open-play` (marks the hand-off to unscripted
    play), `leads-to` (links to scenes by location; unwritten ones stay

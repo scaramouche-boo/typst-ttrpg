@@ -26,4 +26,7 @@ A #intro(lackey) waits.
   assert.eq(in-scene("Hideout", "leads-to").first().scenes, ("Roof",))
   assert.eq(in-scene("Roof", "appearance").len(), 1)
   assert.eq(in-scene("Roof", "music").first().track, "No Link")
+  // Scenes are numbered in document order.
+  let numbers = query(<ttrpg-script-scene>).map(s => scene-counter.at(s.location()).first())
+  assert.eq(numbers, (1, 2))
 }

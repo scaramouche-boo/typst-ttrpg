@@ -25,7 +25,7 @@ Rain hammers the broken roof.
 #leads-to("The Bell Tower")
 ```
 
-- `scene` (time optional), `intro` / `mention` for entities, `say`,
+- `scene` (numbered automatically, time optional), `intro` / `mention` for entities, `say`,
   `stats`, `open-play`, `leads-to`, `music` (a mood, or `track:`/`by:`/`url:`
   for key moments), `transition`.
 - `session-sheet()`: per scene, its page, the entities grouped by kind,

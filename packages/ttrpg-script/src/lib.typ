@@ -24,6 +24,8 @@
   paren: 1.6in,
   paren-width: 2in,
   cue: 2.2in,
+  // Distance into the left margin, so headings stay on the text edge.
+  scene-number: 0.5in,
 )
 
 /// Courier Prime for the screenplay itself; Geist Mono for stat blocks,
@@ -145,15 +147,22 @@
   body
 }
 
+/// Scene numbers, in document order; shared by the headings and the session
+/// sheet.
+#let scene-counter = counter("ttrpg-script:scene-number")
+
 /// A scene heading: `scene("INT.", "Ruined Chapel", "Night")` gives
-/// INT. RUINED CHAPEL - NIGHT. The time is optional. `leads-to` links to
-/// scenes by their location.
+/// INT. RUINED CHAPEL - NIGHT, with the scene number in the left margin as
+/// in a shooting script. The time is optional. `leads-to` links to scenes by
+/// their location.
 #let scene(int-ext, location, ..time) = {
   let time = time.pos().at(0, default: none)
   let heading = int-ext + " " + location + if time != none { " - " + time }
   current-scene.update(location)
+  scene-counter.step()
   block(above: 2.2em, below: 1.1em, sticky: true, {
     [#metadata((location: location, heading: upper(heading))) <ttrpg-script-scene>]
+    place(top + left, dx: -indents.scene-number, strong(context scene-counter.display()))
     strong(upper(heading))
   })
 }
@@ -336,7 +345,7 @@
     }
     set text(size: 10pt)
     set par(spacing: 0.5em)
-    for (i, s) in query(<ttrpg-script-scene>).enumerate() {
+    for s in query(<ttrpg-script-scene>) {
       let here = events.filter(e => e.scene == s.value.location)
       let groups = outline-groups(system, here)
       let music-lines = here.filter(e => e.kind == "music").map(cue-line)
@@ -344,7 +353,7 @@
       block(above: 1.6em, below: 0pt, breakable: false, grid(
         columns: (2em, 1fr, auto),
         row-gutter: 0.8em,
-        strong(str(i + 1)), link(s.location(), strong(s.value.heading)), [p.~#s.location().page()],
+        strong(str(scene-counter.at(s.location()).first())), link(s.location(), strong(s.value.heading)), [p.~#s.location().page()],
         [], {
           for g in groups { sheet-group(g.section, g.ids.map(id => entity-line(entities.at(id)))) }
           if music-lines.len() > 0 { sheet-group("Music", music-lines) }
